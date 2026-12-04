@@ -1473,6 +1473,93 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
   .pr-chart:not(.is-q) .pr-band.shut .pr-dn::after{transform:rotate(45deg);top:12px}
   .pr-band.shut .pr-rows{display:none}
   .pr-chart.is-q{--cols:minmax(0,1fr) auto}.pr-hv small{display:none}}
+
+/* ---- V256: one dropdown style everywhere. Same height as the buttons beside it, a single chevron,
+   a hover and focus state, and 16px text on phones so iOS does not zoom when a dropdown is tapped */
+:root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%23555a60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-theme="dark"]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%23aba59b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%23aba59b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+select:not(#_){-webkit-appearance:none;appearance:none;box-sizing:border-box;font:600 14px/20px var(--f-body);color:var(--ink);
+  background:var(--surface) var(--chev) no-repeat right 13px center/12px 8px;border:1px solid var(--axis);border-radius:8px;
+  min-height:40px;padding:9px 38px 9px 12px;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  transition:border-color .15s,background-color .15s}
+select:not(#_):hover{border-color:var(--ink-2);background-color:var(--surface-2)}
+select:not(#_):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+select:not(#_) option{font-weight:500;color:var(--ink);background:var(--surface)}
+#pr-year,#l-year,#p2-year,#p5-year{min-width:104px}
+.btn.dlbtn{min-height:40px;border-radius:8px}
+.controls{align-items:flex-end}
+.idxctl .ctl .lab{white-space:nowrap}
+@media (max-width:720px){
+  select:not(#_){font-size:16px;min-height:44px;padding:11px 40px 11px 14px;background-position:right 14px center}
+  .btn.dlbtn{min-height:44px;font-size:14px;justify-content:center}
+  .controls{gap:12px;width:100%}
+  .controls>.ctl:has(>select){flex:1 1 100%;max-width:none}
+  .controls>.ctl:has(>select) select{width:100%;max-width:none}
+  .controls>.ctl:has(#pr-year),.controls>.ctl:has(#l-year){flex:0 0 auto}
+  .controls>.ctl:has(#pr-year) select,.controls>.ctl:has(#l-year) select{width:auto;min-width:128px}
+  .lede>.controls.dl-only,.lede .controls>.ctl.dl-only{margin-left:0}
+  .controls>.ctl.dl-only{flex:1 1 100%}
+  .pr-dls2{display:flex;gap:10px;width:100%}
+  .pr-dls2 .btn.dlbtn{flex:1 1 0;min-width:0}
+  .idxctl{gap:10px 12px;flex-wrap:nowrap;align-items:flex-end}
+  .idxctl .ctl{flex-direction:column;align-items:stretch;gap:4px}
+  .idxctl .ctl:first-child{flex:1 1 auto;min-width:0}
+  .idxctl .ctl:nth-child(2){flex:0 0 auto}
+  .idxctl .ctl select{min-height:44px;width:100%}
+  .idxctl .ctl:nth-child(2) select{width:auto;min-width:112px}
+  .pagesel select:not(#_){min-height:42px;padding-block:10px}
+  .ctl:has(>#p2-cmp-sel),.ctl:has(>#ins-m),.ctl:has(>#l-sel),.ctl:has(>#p1-sort){width:100%}
+  #p2-cmp-sel,#ins-m,#l-sel,#p1-sort{width:100%;max-width:none}
+}
+
+/* ---- V257: one rule for ranks, the latest quarter on the Overview, and one Downloads & Methods page */
+.mast-live .msep{color:var(--muted);margin:0 1px}
+.ovr{display:flex;flex-direction:column;gap:0;min-width:0}
+.ovr-k{font:700 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.ovr-row{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 2px;color:var(--ink);cursor:pointer;font:inherit}
+.ovr-row:first-of-type{border-top-color:var(--axis)}
+.ovr-row:hover .ovr-l b{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.ovr-l{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ovr-l b{font:600 16px var(--f-body)}
+.ovr-l small{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.ovr-v{flex:none;display:flex;align-items:baseline;gap:6px;font:600 30px/1 var(--f-display);font-stretch:90%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ovr-v small{font:500 13px var(--f-body);color:var(--muted)}
+.ovr-n{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink-2)}
+.ovr-n .linkbtn{font-size:13px;display:inline;padding:0;margin:0;min-height:0}
+.ovq-ban{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;width:100%;margin-top:28px;padding:16px 20px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;color:var(--ink);font:inherit;cursor:pointer}
+.ovq-ban[hidden]{display:none}
+.ovq-ban:hover{border-color:var(--axis);border-left-color:var(--brand);background:var(--surface-2)}
+.ovq-ban-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 320px}
+.ovq-ban-t .kicker{margin:0}
+.ovq-ban-t b{font-family:var(--f-serif);font-weight:600;font-size:19px}
+.ovq-ban-t>span:last-child{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.ovq-ban-go{flex:none;font:600 14px var(--f-body);color:var(--accent);white-space:nowrap}
+.ovq-ban-go i{font-style:normal;margin-left:6px}
+.ovq-ban:hover .ovq-ban-go{text-decoration:underline;text-underline-offset:3px}
+.pr-main{min-width:0}
+.pr-main .dltools{justify-content:flex-start;margin-top:14px}
+.ab-link{margin:6px 0 0}
+.ab-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 56px;align-items:start}
+@media (max-width:900px){.ab-grid{grid-template-columns:1fr}}
+.ab-h{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.ab-list+.ab-h{margin-top:30px}
+.ab-list{list-style:none;margin:0;padding:0}
+.ab-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ab-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ab-t b{font:600 15px var(--f-body);color:var(--ink)}
+.ab-t small{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.ab-list .btn.dlbtn{flex:none;min-width:84px;justify-content:center}
+.ab-note{margin:14px 0 0;font-size:13px;color:var(--ink-2)}
+.ab-note .linkbtn{display:inline;padding:0;margin:0;min-height:0}
+.ab-nodl{margin:0 0 12px;font-size:14px;color:var(--ink-2)}
+body.can-dl .ab-nodl{display:none}
+.ab-m{border-bottom:1px solid var(--line);padding:12px 0}
+.ab-m summary{font-size:16px}
+.ab-m ul{margin:10px 0 2px;padding-left:20px;display:grid;gap:8px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+#l-dropnote:empty{display:none}
+@media (min-width:1000px) and (max-width:1260px){.tabscroll{gap:6px 4px}nav.tabs button[role=tab]{padding:6px 9px;font-size:13px}}
+@media print{#page-about .ab-m{display:block!important}}
 @media print{
   @page{margin:12mm}
   body{background:#fff;color:#15202a}
@@ -1498,8 +1585,7 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
 <header class="mast"><div class="wrap mast-in">
   <img class="logo" src="data:image/png;base64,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" alt="BE NKY Growth Partnership" width="180" height="73">
   <div class="mast-t"><h1><span class="sr-only">BE NKY Pulse</span><span class="wm" aria-hidden="true"><b>BE NKY</b><i>Pu<svg class="wm-sp" viewBox="0 0 44 120" focusable="false"><path pathLength="1" d="M0 90 L9 90 L18 22 L28 108 L34 90 L44 90"/></svg>se</i></span></h1>
-  <p class="mast-s">Measuring prosperity across Boone, Kenton, and Campbell counties <span class="mast-live"><i class="pdot" aria-hidden="true"></i><span>Data through <span data-latest-yr></span></span></span></p></div>
-  <div class="mast-live mast-live-slim"><i class="pdot" aria-hidden="true"></i><span>Data through <span data-latest-yr></span></span></div>
+  <p class="mast-s">Measuring prosperity across Boone, Kenton, and Campbell counties</p></div>
   <svg class="roebling" viewBox="0 0 640 130" aria-hidden="true" focusable="false"><path class="rv" d="M0,116 C40,112 80,120 120,116 S200,112 240,116 S320,120 360,116 S440,112 480,116 S560,120 600,116 S640,114 640,114"/><path class="rv2" d="M0,123 C50,120 90,126 140,123 S230,120 280,123 S370,126 420,123 S510,120 560,123 S640,122 640,122"/><line class="st" x1="200" y1="34" x2="176" y2="92"/><line class="st" x1="200" y1="34" x2="224" y2="92"/><line class="st" x1="200" y1="34" x2="152" y2="92"/><line class="st" x1="200" y1="34" x2="248" y2="92"/><line class="st" x1="200" y1="34" x2="128" y2="92"/><line class="st" x1="200" y1="34" x2="272" y2="92"/><line class="st" x1="200" y1="34" x2="104" y2="92"/><line class="st" x1="200" y1="34" x2="296" y2="92"/><line class="st" x1="440" y1="34" x2="416" y2="92"/><line class="st" x1="440" y1="34" x2="464" y2="92"/><line class="st" x1="440" y1="34" x2="392" y2="92"/><line class="st" x1="440" y1="34" x2="488" y2="92"/><line class="st" x1="440" y1="34" x2="368" y2="92"/><line class="st" x1="440" y1="34" x2="512" y2="92"/><line class="st" x1="440" y1="34" x2="344" y2="92"/><line class="st" x1="440" y1="34" x2="536" y2="92"/><line class="sp" x1="212" y1="36.7" x2="212" y2="92"/><line class="sp" x1="224" y1="44.6" x2="224" y2="92"/><line class="sp" x1="236" y1="51.5" x2="236" y2="92"/><line class="sp" x1="248" y1="57.4" x2="248" y2="92"/><line class="sp" x1="260" y1="62.5" x2="260" y2="92"/><line class="sp" x1="272" y1="66.6" x2="272" y2="92"/><line class="sp" x1="284" y1="69.9" x2="284" y2="92"/><line class="sp" x1="296" y1="72.2" x2="296" y2="92"/><line class="sp" x1="308" y1="73.5" x2="308" y2="92"/><line class="sp" x1="320" y1="74.0" x2="320" y2="92"/><line class="sp" x1="332" y1="73.5" x2="332" y2="92"/><line class="sp" x1="344" y1="72.2" x2="344" y2="92"/><line class="sp" x1="356" y1="69.9" x2="356" y2="92"/><line class="sp" x1="368" y1="66.6" x2="368" y2="92"/><line class="sp" x1="380" y1="62.5" x2="380" y2="92"/><line class="sp" x1="392" y1="57.4" x2="392" y2="92"/><line class="sp" x1="404" y1="51.5" x2="404" y2="92"/><line class="sp" x1="416" y1="44.6" x2="416" y2="92"/><line class="sp" x1="428" y1="36.7" x2="428" y2="92"/><line class="sp" x1="52" y1="88.6" x2="52" y2="92"/><line class="sp" x1="64" y1="84.9" x2="64" y2="92"/><line class="sp" x1="76" y1="81.1" x2="76" y2="92"/><line class="sp" x1="88" y1="77.0" x2="88" y2="92"/><line class="sp" x1="100" y1="72.7" x2="100" y2="92"/><line class="sp" x1="112" y1="68.2" x2="112" y2="92"/><line class="sp" x1="124" y1="63.4" x2="124" y2="92"/><line class="sp" x1="136" y1="58.4" x2="136" y2="92"/><line class="sp" x1="148" y1="53.2" x2="148" y2="92"/><line class="sp" x1="160" y1="47.8" x2="160" y2="92"/><line class="sp" x1="172" y1="42.1" x2="172" y2="92"/><line class="sp" x1="184" y1="36.2" x2="184" y2="92"/><line class="sp" x1="196" y1="30.1" x2="196" y2="92"/><line class="sp" x1="452" y1="34.2" x2="452" y2="92"/><line class="sp" x1="464" y1="40.1" x2="464" y2="92"/><line class="sp" x1="476" y1="45.9" x2="476" y2="92"/><line class="sp" x1="488" y1="51.4" x2="488" y2="92"/><line class="sp" x1="500" y1="56.7" x2="500" y2="92"/><line class="sp" x1="512" y1="61.8" x2="512" y2="92"/><line class="sp" x1="524" y1="66.6" x2="524" y2="92"/><line class="sp" x1="536" y1="71.2" x2="536" y2="92"/><line class="sp" x1="548" y1="75.6" x2="548" y2="92"/><line class="sp" x1="560" y1="79.8" x2="560" y2="92"/><line class="sp" x1="572" y1="83.7" x2="572" y2="92"/><line class="sp" x1="584" y1="87.4" x2="584" y2="92"/><line class="sp" x1="596" y1="90.9" x2="596" y2="92"/><path class="cb" d="M40,92 Q120,70 200,28 Q320,120 440,28 Q520,70 600,92"/><path class="dk" d="M8,92 H632 M8,97 H632"/><path class="tw" d="M185,118 V30 H215 V118 Z"/><path class="tw" d="M182,30 H218 V24 H182 Z"/><path class="tw" d="M188,24 L191,14 L194,24 M206,24 L209,14 L212,24"/><path class="ar" d="M189,104 V86 A5,5 0 0 1 199,86 V104 M201,104 V86 A5,5 0 0 1 211,86 V104"/><path class="ar" d="M193,62 V52 A3,3 0 0 1 199,52 V62 M201,62 V52 A3,3 0 0 1 207,52 V62"/><path class="tw" d="M425,118 V30 H455 V118 Z"/><path class="tw" d="M422,30 H458 V24 H422 Z"/><path class="tw" d="M428,24 L431,14 L434,24 M446,24 L449,14 L452,24"/><path class="ar" d="M429,104 V86 A5,5 0 0 1 439,86 V104 M441,104 V86 A5,5 0 0 1 451,86 V104"/><path class="ar" d="M433,62 V52 A3,3 0 0 1 439,52 V62 M441,62 V52 A3,3 0 0 1 447,52 V62"/></svg>
 </div></header>
 <nav class="tabs" aria-label="Dashboard pages"><div class="wrap navrow">
@@ -1512,6 +1598,7 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
   <button role="tab" id="tab-index" aria-selected="false" data-page="index">Prosperity Index</button>
   <button role="tab" id="tab-insights" aria-selected="false" data-page="insights">Actionable Insights</button>
   <button role="tab" id="tab-local" aria-selected="false" data-page="local">Local Data</button>
+  <button role="tab" id="tab-about" aria-selected="false" data-page="about">Downloads</button>
   <i class="tabind" id="tabind" aria-hidden="true"></i>
   </div>
   <div class="navtools">
@@ -1528,7 +1615,7 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
     <div class="ov-intro">
       <h2 class="headline" id="hl-overview"></h2>
       <div class="ov-scoreline" id="ov-scoreline"></div>
-      <p class="ov-lead">Northern Kentucky’s economy is usually reported as part of the Cincinnati metro, which hides how Boone, Kenton, and Campbell counties are doing on their own. This index measures the three counties together against metros of 250,000+ residents, across the nation or within the region, giving funders, partners, and policymakers one consistent picture of where the region leads, where it lags, and whether it is moving in the right direction.</p>
+      <p class="ov-lead">Northern Kentucky’s economy is usually reported as part of the Cincinnati metro, which hides how Boone, Kenton, and Campbell counties are doing on their own. This index measures the three counties together against the 196 U.S. metros of 250,000 or more residents, giving funders, partners, and policymakers one consistent picture of where the region leads, where it lags, and whether it is moving in the right direction.</p>
     </div>
     <div class="emwrap"><figure class="emblem" id="ov-emblem" aria-label="Map of Boone, Kenton, and Campbell counties along the Ohio and Licking rivers, with Cincinnati across the Ohio"></figure>
       <button type="button" class="linkbtn emlink" data-go="local"><span>See the data by county, city, and neighborhood</span></button></div>
@@ -1536,10 +1623,7 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
   <div class="ov-band" id="ov-index">
     <div class="ob-l" id="ov-score"></div>
     <div class="ob-r">
-  <div class="bseg-wrap"><div class="bseg-main"><span class="bseg-k" id="bseg-k">Compare Northern Kentucky with · select a map</span><div class="bseg" id="bench-o" role="group" aria-labelledby="bseg-k">
-        <button type="button" data-b="us" aria-pressed="true"><i class="bmini"></i><b>United States</b><span>Index of 196 metros</span></button>
-        <button type="button" data-b="mid" aria-pressed="false"><i class="bmini"></i><b>Middle America</b><span>Index of 55 metros</span></button></div></div><p class="bseg-note" id="bseg-note" hidden></p>
-    <div class="bseg-dl dl-only"><div class="ctl"><span class="lab">Report</span><button type="button" class="btn dlbtn" id="ov-pdf">Download scorecard (PDF)</button></div></div></div>
+      <div class="ovr" id="ov-ranks"></div>
     </div>
   </div>
   <div class="ov-sec ov-doms-sec">
@@ -1561,6 +1645,7 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
         <button type="button" class="ovp" data-go="local"><span class="ovp-n">4</span><span><b>Maps local data</b>More than 80 measures of housing, income, jobs, and commuting, mapped by county, school district, city, and census tract, with every county in Kentucky and the Cincinnati metro for comparison.</span></button>
         <p class="ovp-more">Use the <button type="button" class="linkbtn" data-go="index">Prosperity Index</button> to line Northern Kentucky up against any peer metro, or its <button type="button" class="linkbtn" data-go="map">map</button> to see every metro at once.</p>
       </div>
+  <button type="button" class="ovq-ban" id="ov-q-go" hidden><span class="ovq-ban-t"><span class="kicker pk">Quarterly update</span><b id="ov-q-h"></b><span>Ten timely indicators for Northern Kentucky and nine peer regions, updated every quarter.</span></span><span class="ovq-ban-go">See the quarterly indicators<i aria-hidden="true">›</i></span></button>
 </section>
 
 <!-- PAGE 1 -->
@@ -1568,9 +1653,7 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
   <div class="lede">
     <div><h1 class="ptitle">Regional Metrics</h1><h2 class="headline" id="hl-metrics"></h2>
     <p class="sub">Thirty measures across six domains, each set beside Cincinnati and the median <span data-bt="metro">U.S. metro</span>. Select a metric for its full chart, its three counties beside Cincinnati and the median metro, and its sources.</p></div>
-    <div class="controls">
-      <div class="ctl dl-only"><span class="lab">Report</span><button type="button" class="btn dlbtn" id="m-pdf">Download metrics (PDF)</button></div>
-    </div>
+
   </div>
   <div class="controls p1-ctl">
       <div class="ctl"><span class="lab">Lines on the sparklines</span>
@@ -1590,12 +1673,13 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
 <section class="page" id="page-peers" hidden>
   <div class="lede">
     <div><h1 class="ptitle">Peer Regions</h1><div class="viewsw pr-sw" role="group" aria-label="Peer Regions view"><button type="button" data-prv="annual" aria-pressed="true">Annual regional metrics</button><button type="button" data-prv="q" aria-pressed="false">Quarterly regional metrics</button></div><h2 class="headline" id="hl-peers"></h2></div>
-    <div class="controls"><div class="ctl" id="pr-yctl"><label class="lab" for="pr-year">Year</label><select id="pr-year"></select></div><div class="ctl" id="pr-ed" hidden><span class="lab">Edition</span><span class="pr-edn" id="pr-edn"></span></div><div class="ctl dl-only"><span class="lab">Download</span><span class="pr-dls2"><button type="button" class="btn dlbtn" id="pr-csv">Data (CSV)</button><button type="button" class="btn dlbtn" id="pr-rpdf">Peer ranks (PDF)</button></span></div></div>
+    <div class="controls"><div class="ctl" id="pr-yctl"><label class="lab" for="pr-year">Year</label><select id="pr-year"></select></div><div class="ctl" id="pr-ed" hidden><span class="lab">Edition</span><span class="pr-edn" id="pr-edn"></span></div></div>
   </div>
   <div class="pr-dlbar" id="pr-pdfctl" hidden><div><p class="pr-dlt">Download the most recent quarterly report</p><p class="pr-dls" id="pr-dls"></p></div><button type="button" class="pr-dlb" id="pr-pdf"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</button></div>
   <div class="lede pr-sec"><div><h2 id="pr-sec-h"></h2><p class="sub" id="pr-sec-p"></p></div></div>
   <div class="pr-wrap">
-    <div class="pr-chart" id="pr-chart" role="table" aria-label="Northern Kentucky's rank among ten peer regions on each metric"></div>
+    <div class="pr-main"><div class="pr-chart" id="pr-chart" role="table" aria-label="Northern Kentucky's rank among ten peer regions on each metric"></div>
+      <div class="dltools dl-only"><button type="button" class="linkbtn" id="pr-csv">Download this view (CSV)</button><button type="button" class="linkbtn" id="pr-rpdf">Download this view (PDF)</button></div></div>
     <aside class="pr-side">
       <p class="pr-sh">Peer metros</p>
       <ul class="pr-list" id="pr-list"></ul>
@@ -1610,7 +1694,6 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
     <div><h1 class="ptitle">Prosperity Index</h1><div class="viewsw" role="group" aria-label="Prosperity Index view"><button type="button" data-view="index" aria-pressed="true">Region scores</button><button type="button" data-view="map" aria-pressed="false">Map of all metros</button></div><h2 class="headline" id="hl-index"></h2>
     <p class="sub">A score is the share of benchmark metros a region outperforms, times 10. 5.0 is the <span data-bt="mid">national middle</span>; ranks count all regions, including Northern Kentucky. <span id="p2-bnote"></span></p></div>
     <div class="lede-r">
-      <div class="controls"><div class="ctl dl-only"><span class="lab">Report</span><button type="button" class="btn dlbtn" id="i-pdf">Download index (PDF)</button></div></div>
       <div class="ctl bench-ctl"><span class="lab" id="bsk-i">Benchmark</span><div class="bseg bseg-sm bseg-md" role="group" aria-labelledby="bsk-i"><button type="button" data-b="us" aria-pressed="true"><i class="bmini"></i><b>United States</b><span>196 metros</span></button><button type="button" data-b="mid" aria-pressed="false"><i class="bmini"></i><b>Middle America</b><span>55 metros</span></button></div></div>
     </div>
   </div>
@@ -1656,20 +1739,15 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
     <div><h1 class="ptitle">Goals</h1><h2 class="headline" id="hl-goals"></h2>
     <p class="g-intro">BE NKY Growth Partnership has identified these eight goals as the priorities where progress by 2030 will do the most to raise prosperity for Northern Kentucky residents and strengthen the region’s competitiveness with metros across the country. Together they cover opportunity, wages and income, workforce participation, entrepreneurship, high-value industries, talent, and affordability.</p>
     <p class="sub" style="margin-top:12px">Each goal is a value to reach by 2030, shown against the region’s 2019 value and the change per year that would close the gap.</p></div>
-    <div class="controls dl-only"><div class="ctl"><span class="lab">Report</span><button type="button" class="btn dlbtn" id="g-pdf">Download goals (PDF)</button></div></div>
+
   </div>
   <div class="ggrid" id="g-grid"></div>
-  <details class="method panel"><summary>How goals are tracked</summary><ul>
-    <li>GRP per capita is the region’s GDP divided by its population, in current dollars.</li>
-    <li>Every goal is a set value chosen by the Partnership.</li>
-    <li>Dollar goals are in current dollars, so part of the progress toward them will come from inflation.</li>
-    <li>The grey path on each chart runs in a straight line from the 2019 value to the goal in 2030. It is a reference line, not a forecast: a goal can be reached by a late jump as readily as by steady annual gains.</li>
-    <li>Each card states the change still needed each year to reach the goal, and the change per year over the most recent years on record, so the two can be compared directly.</ul></details>
+  <p class="ab-link"><button type="button" class="linkbtn" data-about="goals">How goals are tracked</button></p>
 </section>
 <section class="page" id="page-insights" hidden>
   <div class="lede"><div><h1 class="ptitle">Actionable Insights</h1><h2 class="headline" id="hl-insights"></h2>
     <p class="sub" style="margin-top:12px">Each reading states the evidence, then explains what moved and why. Any of the 30 metrics can be read the same way at the bottom of the page.</p></div>
-    <div class="controls dl-only"><div class="ctl"><span class="lab">Report</span><button type="button" class="btn dlbtn" id="ins-pdf">Download brief (PDF)</button></div></div></div>
+</div>
   <div class="ins-board" id="ins-board"></div>
   <div class="ins-sec">
     <div class="lede"><div><h3 class="ins-h">Six insights on the Northern Kentucky economy</h3>
@@ -1683,14 +1761,7 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
     </div>
     <div class="ins-detail" id="ins-detail"></div>
   </div>
-  <details class="method panel"><summary>How to read these insights</summary><ul>
-    <li>Every number in the evidence lines is read live from the same data as the rest of the dashboard, so these pages cannot drift apart. Where a figure is a rank, it is against the benchmark currently selected on the Prosperity Index page.</li>
-    <li>The readings are the Partnership's own interpretation of the figures. They are not forecasts, and they do not recommend any particular program.</li>
-    <li>Industry job counts quoted in the readings are Lightcast figures for the three counties, the same series the Local Data page maps, and cover the years that page carries. They include self-employed and other proprietors.</li>
-    <li>Recommended actions for policy makers, employers, education partners and the Partnership are written for every insight and every metric, and are held off the page until they have been reviewed.</li>
-    <li>Lexington and Louisville can be added to any metric chart; they are the other Kentucky metros scored on the same 30 metrics against the same benchmark.</li>
-    <li>Read any one metric with the rest of its domain and with the county and tract detail on the Local Data page before acting on it.</li>
-  </ul></details>
+  <p class="ab-link"><button type="button" class="linkbtn" data-about="insights">How to read these insights</button></p>
 </section>
 <!-- PAGE 5: MAP -->
 <section class="page" id="page-map" hidden>
@@ -1768,7 +1839,62 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
   </div>
     </div>
   </div>
-  <details class="method panel"><summary>About this data</summary><ul>
+  <p class="ab-link"><button type="button" class="linkbtn" data-about="local">About this data</button></p>
+</section>
+<section class="page" id="page-about" hidden>
+  <div class="lede"><div><h1 class="ptitle">Downloads &amp; Methods</h1><h2 class="headline">Every report, data file and method note in one place.</h2>
+    <p class="sub">Files cover Northern Kentucky and the latest year unless a row says otherwise. Charts on other pages keep a small download link for the view on screen.</p></div></div>
+  <div class="ab-grid">
+    <div class="ab-col">
+      <p class="ab-nodl">Downloads are not available in this viewer. Open the dashboard in a browser to save files.</p>
+      <div class="dl-only" id="ab-dl">
+      <h2 class="ab-h">Reports</h2>
+      <ul class="ab-list">
+        <li><span class="ab-t"><b>Quarterly Update, <span data-q-ed></span></b><small>Ten quarterly indicators for Northern Kentucky and nine peer regions.</small></span><button type="button" class="btn dlbtn" id="ab-qpdf">PDF</button></li>
+        <li><span class="ab-t"><b>Prosperity Scorecard</b><small>The overall score, U.S. rank and six domain scores.</small></span><button type="button" class="btn dlbtn" id="ov-pdf" data-need="overview">PDF</button></li>
+        <li><span class="ab-t"><b>Prosperity Index</b><small>Scores and ranks for all 30 metrics. Uses the region, year and benchmark set on the Prosperity Index page.</small></span><button type="button" class="btn dlbtn" id="i-pdf" data-need="index">PDF</button></li>
+        <li><span class="ab-t"><b>Regional Metrics</b><small>Latest values for the 30 metrics, beside Cincinnati and the median U.S. metro.</small></span><button type="button" class="btn dlbtn" id="m-pdf" data-need="metrics">PDF</button></li>
+        <li><span class="ab-t"><b>Peer Regions</b><small>Northern Kentucky's rank among ten regions on every metric, latest year.</small></span><button type="button" class="btn dlbtn" id="ab-prpdf">PDF</button></li>
+        <li><span class="ab-t"><b>Goals for 2030</b><small>The eight goals and progress toward each.</small></span><button type="button" class="btn dlbtn" id="g-pdf" data-need="goals">PDF</button></li>
+        <li><span class="ab-t"><b>Insights brief</b><small>The readings from the Actionable Insights page.</small></span><button type="button" class="btn dlbtn" id="ins-pdf" data-need="insights">PDF</button></li>
+      </ul>
+      <h2 class="ab-h">Data</h2>
+      <ul class="ab-list">
+        <li><span class="ab-t"><b>Index scores, 2015 to 2024</b><small>Overall, domain and metric scores for each year.</small></span><button type="button" class="btn dlbtn" data-tool="p2-trend/Download data (CSV)">CSV</button></li>
+        <li><span class="ab-t"><b>Metric scores, latest year</b><small>Value, score and rank for each of the 30 metrics.</small></span><button type="button" class="btn dlbtn" data-tool="p2-metrics/Download metric scores (CSV)">CSV</button></li>
+        <li><span class="ab-t"><b>All metros, overall score</b><small>Every benchmark metro with its score and population.</small></span><button type="button" class="btn dlbtn" data-tool="p5-note/Download map data (CSV)">CSV</button></li>
+        <li><span class="ab-t"><b>Peer regions, annual</b><small>Value, score and rank for ten regions on every metric, latest year.</small></span><button type="button" class="btn dlbtn" id="ab-pra">CSV</button></li>
+        <li><span class="ab-t"><b>Peer regions, quarterly</b><small>Value, change and rank for ten regions on the ten quarterly indicators.</small></span><button type="button" class="btn dlbtn" id="ab-prq">CSV</button></li>
+        <li><span class="ab-t"><b>Goals</b><small>Baseline, latest value, 2030 goal and pace for each goal.</small></span><button type="button" class="btn dlbtn" data-tool="g-grid/Download goals (CSV)">CSV</button></li>
+      </ul>
+      <p class="ab-note">Local Data files depend on the map on screen. Use the download link on the <button type="button" class="linkbtn" data-go="local">Local Data</button> page.</p>
+      </div>
+    </div>
+    <div class="ab-col" id="ab-methods">
+      <h2 class="ab-h">Methods</h2>
+      <details class="method ab-m" id="ab-m-scores" open><summary>How the scores work</summary>
+  <ul>
+    <li>Each metric is converted to a z-score against the benchmark metros (lower-is-better metrics are flipped), capped at ±3. Dollar and skewed metrics use a log scale.</li>
+    <li>Domain scores average their metric z-scores and are re-standardized; the overall score averages all metric z-scores and needs at least 5 of 6 domains.</li>
+    <li>Metric scores place each metric’s z-score on a bell curve and scale it to 0 to 10, so a small difference in value moves the score only a little, even where many metros are bunched together. Domain and overall scores are the share of benchmark metros a region outperforms, times 10. Northern Kentucky is scored against the metros but is not part of the benchmark, since its counties sit inside the Cincinnati metro.</li>
+    <li>Every page uses the United States benchmark. The Prosperity Index page can also be switched to Middle America with the two maps at its top. <b>United States</b> compares Northern Kentucky with all 196 metros of 250,000+ residents. <b>Middle America</b> uses the Census Bureau's Midwest (Illinois, Indiana, Iowa, Kansas, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio, South Dakota, and Wisconsin) plus Kentucky, Pennsylvania, Tennessee, and West Virginia: 55 metros. A metro counts toward a state when its principal city is there. In both indexes every score, rank, and median is recalculated within the group, so the same value can score differently in each.</li>
+    <li>Index scores use 2024, the latest year with data for every metric. Metrics that already have 2025 values show them on the Regional Metrics page as raw data, but they are not scored until every metric reaches 2025. Each year from 2015 to 2024 re-scores every region on that year's data. Ranks count all regions, including Northern Kentucky, so a rank of 43rd of 197 means 42 regions score higher. Regions are built from member counties (2023 OMB delineations).</li>
+  </ul></details>
+      <details class="method ab-m" id="ab-m-goals"><summary>How goals are tracked</summary><ul>
+    <li>GRP per capita is the region’s GDP divided by its population, in current dollars.</li>
+    <li>Every goal is a set value chosen by the Partnership.</li>
+    <li>Dollar goals are in current dollars, so part of the progress toward them will come from inflation.</li>
+    <li>The grey path on each chart runs in a straight line from the 2019 value to the goal in 2030. It is a reference line, not a forecast: a goal can be reached by a late jump as readily as by steady annual gains.</li>
+    <li>Each card states the change still needed each year to reach the goal, and the change per year over the most recent years on record, so the two can be compared directly.</ul></details>
+      <details class="method ab-m" id="ab-m-insights"><summary>How to read these insights</summary><ul>
+    <li>Every number in the evidence lines is read live from the same data as the rest of the dashboard, so these pages cannot drift apart. Where a figure is a rank, it is against the 196 U.S. metros.</li>
+    <li>The readings are the Partnership's own interpretation of the figures. They are not forecasts, and they do not recommend any particular program.</li>
+    <li>Industry job counts quoted in the readings are Lightcast figures for the three counties, the same series the Local Data page maps, and cover the years that page carries. They include self-employed and other proprietors.</li>
+    <li>Recommended actions for policy makers, employers, education partners and the Partnership are written for every insight and every metric, and are held off the page until they have been reviewed.</li>
+    <li>Lexington and Louisville can be added to any metric chart; they are the other Kentucky metros scored on the same 30 metrics against the same benchmark.</li>
+    <li>Read any one metric with the rest of its domain and with the county and tract detail on the Local Data page before acting on it.</li>
+  </ul></details>
+      <details class="method ab-m" id="ab-m-local"><summary>About the Local Data page</summary><ul>
     <li>Prosperity Index metrics appear in the county view with the same values used on the Regional Metrics page, at the year selected or the most recent year published before it. Most of the rest are American Community Survey five-year estimates, offered for the 2021 through 2024 vintages. Jobs by industry come from Lightcast, which combines the federal wage and salary counts with its own estimates of self-employed and other proprietors, so a sector's figure is higher than the covered employment the BLS publishes and closer to everyone working in it. Each sector's establishment count and average earnings per job are in its description. Census tracts average about 4,000 residents; cities and towns are incorporated cities plus census-designated places, so unincorporated areas appear only in the tract view.</li>
     <li>Compare sets how wide the map looks. Northern Kentucky carries every measure, including the ones only published for Boone, Kenton and Campbell, and is the only scope with school district, census tract and city views. The school district view maps the 13 public districts of the three counties on their Census TIGER boundaries; Southgate Independent serves kindergarten through eighth grade and is drawn as its own area. Its survey measures are the same American Community Survey estimates, published by the Census Bureau for school districts, so a district's figures describe everyone living inside its boundary, not only families with children in its schools. Cincinnati MSA covers the 15 counties of the 2023 delineation across Kentucky, Ohio and Indiana, and All of Kentucky covers all 120. Those two carry the American Community Survey measures only, since the jobs, patent and business-formation series are assembled for the three counties alone, and each county is compared with its own whole: the MSA total or the state. The MSA figure is the sum of its 15 counties in every year rather than the published metro row, whose county list changes partway through the series.</li>
     <li>On the year selector, each five-year estimate covers the five years ending in the year shown, so 2024 means 2020 through 2024 and 2023 means 2019 through 2023. Consecutive vintages share four of their five years of survey responses, which is why a measure usually moves very little from one to the next; the Census Bureau's own guidance is to read change across them as a trend rather than as a year-to-year figure. The series starts at 2021 because census tracts were redrawn for the 2020 census, and the earlier vintages sit on boundaries that do not line up with the ones mapped here. County and city boundaries did not change.</li>
@@ -1782,19 +1908,15 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
     <li id="l-dropnote"></li>
     <li>Better and worse are only claimed where the gap between an area and the region is wider than the two margins of error combined. Where it is not, the dashboard says there is no clear gap.</li>
   </ul></details>
+    </div>
+  </div>
 </section>
+
 </main>
 
 <footer><div class="wrap" style="display:grid;gap:14px">
-  <details class="method"><summary>How the scores work</summary>
-  <ul>
-    <li>Each metric is converted to a z-score against the benchmark metros (lower-is-better metrics are flipped), capped at ±3. Dollar and skewed metrics use a log scale.</li>
-    <li>Domain scores average their metric z-scores and are re-standardized; the overall score averages all metric z-scores and needs at least 5 of 6 domains.</li>
-    <li>Metric scores place each metric’s z-score on a bell curve and scale it to 0 to 10, so a small difference in value moves the score only a little, even where many metros are bunched together. Domain and overall scores are the share of benchmark metros a region outperforms, times 10. Northern Kentucky is scored against the metros but is not part of the benchmark, since its counties sit inside the Cincinnati metro.</li>
-    <li>Choose the benchmark on the Overview, or with the two maps at the top of the Prosperity Index page. <b>United States</b> compares Northern Kentucky with all 196 metros of 250,000+ residents. <b>Middle America</b> uses the Census Bureau's Midwest (Illinois, Indiana, Iowa, Kansas, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio, South Dakota, and Wisconsin) plus Kentucky, Pennsylvania, Tennessee, and West Virginia: 55 metros. A metro counts toward a state when its principal city is there. In both indexes every score, rank, and median is recalculated within the group, so the same value can score differently in each.</li>
-    <li>Index scores use 2024, the latest year with data for every metric. Metrics that already have 2025 values show them on the Regional Metrics page as raw data, but they are not scored until every metric reaches 2025. Each year from 2015 to 2024 re-scores every region on that year's data. Ranks count all regions, including Northern Kentucky, so a rank of 43rd of 197 means 42 regions score higher. Regions are built from member counties (2023 OMB delineations).</li>
-  </ul></details>
-  <div class="note">Source: BE NKY Growth Partnership. Data from the Census Bureau, BEA, BLS, USPTO PatentsView, NCES IPEDS, and County Health Rankings & Roadmaps. Data through 2025; index scored on 2024. Local Data adds county and small-area measures from the 2021 through 2024 ACS five-year vintages, on 2024 Census cartographic boundaries. Dashboard updated November 2026.</div>
+  <p class="ab-link"><button type="button" class="linkbtn" data-about="scores">How the scores work, and every download</button></p>
+  <div class="note">Source: BE NKY Growth Partnership. Data from the Census Bureau, BEA, BLS, USPTO PatentsView, NCES IPEDS, and County Health Rankings & Roadmaps. Index scored on 2024 data; a few metrics already show 2025 values. Quarterly indicators are from the <span data-q-ed></span> edition. Local Data adds county and small-area measures from the 2021 through 2024 ACS five-year vintages, on 2024 Census cartographic boundaries. Dashboard updated November 2026.</div>
   <aside class="contact">
     <img class="clogo" id="foot-logo" alt="BE NKY Growth Partnership" width="150" height="61">
     <div class="ctext"><p class="ck">Want to learn more about BE NKY Pulse or Northern Kentucky data?</p><p>Reach out to <b>Ashby Drummond</b> at BE NKY Growth Partnership.</p></div>
@@ -2203,14 +2325,16 @@ function tip(){return {backgroundColor:css('--surface'),borderColor:css('--line'
 window.addEventListener('resize',()=>Object.values(charts).forEach(c=>!c.isDisposed()&&c.resize()));
 
 // ---------- tabs
-const pages=['overview','metrics','peers','index','map','goals','insights','local']; const rendered={}; let CUR='overview';
+const pages=['overview','metrics','peers','index','map','goals','insights','local','about']; const rendered={}; let CUR='overview';
 // the benchmark picker belongs to the pages that score against it; the Overview has its own,
 // and the rest read whatever is already set
 // the map is a view of the Prosperity Index: it has no tab of its own and lights the Index tab
 const tabOf=p=>p==='map'?'index':p;
+let IDXB='us'; const benchPage=p=>p==='index'||p==='map';
 let SHOWN=0;
 function tabInd(){ const sc=document.getElementById('tabscroll'), ind=document.getElementById('tabind'), t=sc&&sc.querySelector('[role=tab][aria-selected="true"]'); if(!ind||!t) return; ind.style.left=t.offsetLeft+'px'; ind.style.width=t.offsetWidth+'px'; }
 function show(p){ const prev=CUR, mast=document.querySelector('header.mast'); CUR=p;
+  { const want=benchPage(p)?IDXB:'us'; if(want!==BK) setBench(want,true); }
   // Moving between the Overview and any other page, the header eases between its full and slim sizes. Its resting
   // height is read first with the easing off, because a tab pressed from far down a page scrolls to just under it.
   { const slim=p!=='overview', was=document.body.hasAttribute('data-slim');
@@ -2221,7 +2345,7 @@ function show(p){ const prev=CUR, mast=document.querySelector('header.mast'); CU
   pages.forEach(x=>{document.getElementById('page-'+x).hidden=x!==p; const t=document.getElementById('tab-'+x); if(t) t.setAttribute('aria-selected',String(x===tabOf(p)));});
   { const ps=document.getElementById('pagesel'); if(ps&&ps.value!==tabOf(p)) ps.value=tabOf(p); }
   document.querySelectorAll('.viewsw button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===p)));
-  if(!rendered[p]){rendered[p]=true;({overview:renderP0,metrics:renderP1,peers:renderPR,index:renderP2,map:renderP5,goals:renderG,insights:renderINS,local:renderL})[p]();}
+  if(!rendered[p]){rendered[p]=true;({overview:renderP0,metrics:renderP1,peers:renderPR,index:renderP2,map:renderP5,goals:renderG,insights:renderINS,local:renderL,about:renderAbout})[p]();}
   if(p==='insights') insEven();
   // leaving the Index page mid-play stops the run and leaves the page on the latest year
   if(p!=='index'&&scrub.story) p2StoryStop();
@@ -2244,7 +2368,7 @@ function stateHash(){ const u={}; if(BK!=='us') u.b=BK;
 function syncHash(){ const h=stateHash(); if(h===LAST_HASH) return; LAST_HASH=h; try{history.replaceState(null,'',h);}catch(e){} }
 function applyHash(){ const raw=(location.hash||'').replace(/^#/,''); const [p,q]=raw.split('?'); const u=new URLSearchParams(q||'');
   const yN=y=>(y!=null&&String(y)===String(SYR))?'latest':y; const yOK=y=>y==='latest'||SY.includes(+y); const selOK=(sel,v)=>!!v&&[...sel.options].some(o=>o.value===v);
-  const b=u.get('b'); if(b&&BENCH[b]&&b!==BK) setBench(b);
+  const b=u.get('b'); if(benchPage(p)) IDXB=(b&&BENCH[b])?b:'us';
   if(p==='local'){ lp.geo='counties'; lp.m=LBYID['mhi']; lp.focus=null; lp.year=LD.year; }
   if(p==='index'){ const r=hdecode(u.get('r')), y=yN(u.get('y')), s=u.get('s'); if(r&&inBench(r)){p2.region=r;s2r.value=r;} if(y&&yOK(y)){p2.year=y;s2y.value=y;} if(selOK(s2m,s)){p2.sel=s;s2m.value=s;} }
   else if(p==='map'){ const s=u.get('s'), y=yN(u.get('y')), f=hdecode(u.get('f')); if(selOK(s5,s)){p5.sel=s;s5.value=s;} if(y&&yOK(y)){p5.year=y;s5y.value=y;} if(f&&inBench(f)) p5.focus=f; }
@@ -2619,7 +2743,7 @@ function renderP2(){ syncHash(); drawP2Cmp();
     const bt=beatCount(code,sc);
     hero.innerHTML=`<div class="ph-left"><div><div class="kicker">Overall score, ${esc(yrLabel)}</div>
       <h4 style="font-size:22px;margin:2px 0 8px">${esc(name)}</h4>
-      <div class="score-big"><span class="v">${sc.os.toFixed(1)}</span><span class="of">out of 10 · ranks <span class="rk">${ord(sc.or)}</span> of <span class="tot">${tot}</span></span></div>
+      <div class="score-big"><span class="v">${sc.os.toFixed(1)}</span><span class="of">out of 10 · ${BK==='mid'?'Middle America':'U.S.'} rank <span class="rk">${ord(sc.or)}</span> of <span class="tot">${tot}</span></span></div>
       <button type="button" class="linkbtn" id="p2-ot" aria-haspopup="dialog">See the overall score over time</button></div>
       ${swarm(code,yr,bt.beat,bt.of,true)}</div>
       <div class="ph-fp"><div class="kicker">Score by metric</div>${fingerprint(code,yr,{size:440})}<p class="note" style="margin:6px 0 0">Each wedge is one metric; longer is better. The dashed ring is the ${B().mid} (5.0).</p></div>`;
@@ -2999,9 +3123,15 @@ function renderP0(){
   drawEmblem();
   drawOvFp();
   drawMoved();
+  drawOvQ();
   { const tot=totalFor(NKY,sc.n);
+    { const el=document.getElementById('ov-ranks'), yr=String(SYR), S=c=>(US0.scores[c]||{})[yr]||{}, pk=prRank(c=>S(c).os,c=>S(c).oz).out[NKY];
+      if(el) el.innerHTML=`<p class="ovr-k">Two ranks, read the same way on every page</p>
+        <button type="button" class="ovr-row" data-go="index"><span class="ovr-l"><b>U.S. rank</b><small>Against the ${D.bench.us.pool.length} U.S. metros of 250,000 or more residents. This is the headline rank.</small></span><span class="ovr-v">${ord(sc.or)}<small>of ${tot}</small></span></button>
+        <button type="button" class="ovr-row" data-go="peers"><span class="ovr-l"><b>Peer rank</b><small>Against nine peer metros, including Cincinnati, Louisville and Columbus.</small></span><span class="ovr-v">${pk?ord(pk.r):'\u2014'}<small>of ${1+PEERS.length}</small></span></button>
+        <p class="ovr-n">A Middle America benchmark of ${D.bench.mid.pool.length} metros is an option on the <button type="button" class="linkbtn" data-go="index">Prosperity Index</button> page.</p>`; }
     const line=document.getElementById('ov-scoreline'); if(line) line.innerHTML=`<b class="os-v" title="The share of benchmark metros Northern Kentucky outperforms, times 10">${sc.os.toFixed(1)}</b>
-      <span class="os-t"><span>out of 10 on the Prosperity Index, ${SYR}</span><span>Ranks <b><span id="ov-rk">${ord(sc.or)}</span> of <span id="ov-tot">${tot}</span></b>. Strongest in <b>${esc(P[bw.best[1]])}</b> (${bw.best[0].toFixed(1)}), weakest in <b>${esc(P[bw.worst[1]])}</b> (${bw.worst[0].toFixed(1)}).</span></span>
+      <span class="os-t"><span>out of 10 on the Prosperity Index, ${SYR}</span><span>U.S. rank <b><span id="ov-rk">${ord(sc.or)}</span> of <span id="ov-tot">${tot}</span></b>. Strongest in <b>${esc(P[bw.best[1]])}</b> (${bw.best[0].toFixed(1)}), weakest in <b>${esc(P[bw.worst[1]])}</b> (${bw.worst[0].toFixed(1)}).</span></span>
       <button type="button" class="btn tc-btn" data-go="index">See the Prosperity Index</button>`;
     const box=document.getElementById('ov-score'); if(box) box.innerHTML=`<div class="kicker">Where Northern Kentucky sits among ${esc(BT('the'))}</div>${swarm(NKY,'latest',bt.beat,bt.of)}`; if(box) swarmSettleWhenSeen(box.querySelector('svg.swarm')); }
   // six domain cards, each with its score; a card opens to its five metrics
@@ -3804,7 +3934,7 @@ function savePNG(id,name){ const ch=charts[id]; if(!ch) return; const w=ch.getWi
   const c2=echarts.init(div,null,{renderer:'canvas',width:w,height:h}); const opt=ch.getOption(); opt.animation=false; c2.setOption(opt);
   const url=c2.getDataURL({type:'png',pixelRatio:2,backgroundColor:css('--surface')}); c2.dispose(); div.remove();
   const bin=atob(url.split(',')[1]), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i); offer(name,new Blob([u8],{type:'image/png'})); }
-function addTools(anchorId,tools){ const a=document.getElementById(anchorId); if(!a) return; const d=document.createElement('div'); d.className='dltools dl-only';
+function addTools(anchorId,tools){ const a=document.getElementById(anchorId); if(!a) return; const T=(window.__TOOLS=window.__TOOLS||{}); tools.forEach(([label,fn])=>{ T[anchorId+'/'+label]=fn; }); const d=document.createElement('div'); d.className='dltools dl-only';
   tools.forEach(([label,fn])=>{const b=document.createElement('button'); b.type='button'; b.className='linkbtn'; b.textContent=label; b.addEventListener('click',fn); d.appendChild(b);}); a.after(d); }
 const yrLab=y=>y==='latest'?String(SYR):y;
 function addSrc(id,text){ const a=document.getElementById(id); if(!a) return; const p=document.createElement('p'); p.className='src'; p.id=id+'-src'; p.textContent=text; a.closest('[data-src-host], .panel').appendChild(p); }
@@ -3812,7 +3942,7 @@ const SRC_IDX='Source: BE NKY Growth Partnership, Prosperity Index. Underlying d
 ['p2-trend','p2-metrics'].forEach(id=>addSrc(id,SRC_IDX)); addSrc('p2-cmp-chart',SRC_IDX);
 addTools('p2-trend',[['Download chart (PNG)',()=>savePNG('p2-trend',`${RNAME(p2.region)} score over time.png`)],
   ['Download data (CSV)',()=>{const c=p2.region; saveCSV(`${RNAME(c)} scores 2015-2024.csv`,[['Year','Overall',...P,...M.map(m=>m.name)],...SY.map(y=>{const s=getScores(c,y); return [y,s?.os,...(s?s.ps:P.map(()=>null)),...(s?s.ms:M.map(()=>null))];})]);}]]);
-addTools('p2-metrics',[['Download metric scores (CSV)',()=>{const c=p2.region,s=getScores(c,p2.year); saveCSV(`${RNAME(c)} metric scores ${yrLab(p2.year)}.csv`,[['Domain','Metric','Value','Score (0-10)','Rank','Of'],...M.map((m,k)=>[m.pillar,m.name,valueAt(c,k,p2.year),s?.ms[k],s?.mr[k],s?totalFor(c,s.mn[k]):null])]);}]]);
+addTools('p2-metrics',[['Download this page (PDF)',()=>window.__pdfIndex()],['Download metric scores (CSV)',()=>{const c=p2.region,s=getScores(c,p2.year); saveCSV(`${RNAME(c)} metric scores ${yrLab(p2.year)}.csv`,[['Domain','Metric','Value','Score (0-10)','Rank','Of'],...M.map((m,k)=>[m.pillar,m.name,valueAt(c,k,p2.year),s?.ms[k],s?.mr[k],s?totalFor(c,s.mn[k]):null])]);}]]);
 addTools('p2-cmp-chart',[['Download chart (PNG)',()=>savePNG('p2-cmp-chart','Overall score comparison.png')],
   ['Download data (CSV)',()=>{const a=p2.region,b=p2.cmp; saveCSV('Overall score comparison.csv',[['Year',RNAME(a),RNAME(b)],...SY.map(y=>[y,getScores(a,y)?.os,getScores(b,y)?.os])]);}]]);
 addTools('p5-note',[['Download map data (CSV)',()=>{ const rows=[CIN,...metros.map(r=>r.code),NKY].map(c=>{const s=mapScore(c); return [RNAME(c),c,s,D.pop[c]||null];}); saveCSV(`Map ${mapLabel()} ${yrLab(p5.year)}.csv`,[['Region','Code',mapLabel(),'Population'],...rows]); }]]);
@@ -4048,6 +4178,23 @@ window.__pdfGoals=async function(){ const R=await pdfStart('Goals for 2030','Nor
   offer(`NKY Goals for 2030.pdf`,doc.output('blob'));
 };
 document.getElementById('g-pdf').addEventListener('click',()=>window.__pdfGoals());
+// ---------- Downloads & Methods: one list of every file, running the same code as the pages
+function renderAbout(){}
+const RENDER_OF={overview:()=>renderP0(),metrics:()=>renderP1(),index:()=>renderP2(),goals:()=>renderG(),insights:()=>renderINS()};
+// a report reads its page's headline, so a page not yet opened is drawn once, out of sight, before its report is built
+function needPage(p){ if(rendered[p]||!RENDER_OF[p]) return; try{ RENDER_OF[p](); }catch(e){} }
+// the Peer Regions files on this page are always the annual view at the latest year, or the quarterly edition
+async function prWith(view,fn){ const v=pr.view, y=pr.year, was=rendered.peers; pr.view=view; pr.year='latest'; try{ if(view==='annual') renderPR(); await fn(); } finally { pr.view=v; pr.year=y; if(was) renderPR(); } }
+(()=>{ const pg=document.getElementById('page-about'); if(!pg) return;
+  pg.addEventListener('click',e=>{ const b=e.target.closest('button[data-need]'); if(b) needPage(b.dataset.need); },true);
+  pg.querySelectorAll('button[data-tool]').forEach(b=>b.addEventListener('click',()=>{ const fn=(window.__TOOLS||{})[b.dataset.tool]; if(fn) fn(); }));
+  pg.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{ show(b.dataset.go); window.scrollTo({top:0,behavior:'smooth'}); }));
+  document.getElementById('ab-qpdf').addEventListener('click',()=>document.getElementById('pr-pdf').click());
+  document.getElementById('ab-prpdf').addEventListener('click',()=>prWith('annual',()=>window.__pdfPeers()));
+  document.getElementById('ab-pra').addEventListener('click',()=>prWith('annual',()=>document.getElementById('pr-csv').click()));
+  document.getElementById('ab-prq').addEventListener('click',()=>prWith('q',()=>document.getElementById('pr-csv').click()));
+  document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',()=>{ show('about'); const d=document.getElementById('ab-m-'+b.dataset.about);
+    if(d){ d.open=true; requestAnimationFrame(()=>{ const y=d.getBoundingClientRect().top+window.scrollY-((document.querySelector('nav.tabs')||{}).offsetHeight||0)-16; window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); }); } })); })();
 document.getElementById('ov-pdf')?.addEventListener('click',()=>window.__scorecard());
 document.getElementById('ins-pdf')?.addEventListener('click',()=>window.__pdfBrief());
 document.getElementById('m-pdf')?.addEventListener('click',()=>window.__pdfMetrics());
@@ -4072,7 +4219,7 @@ function benchPost(pre){ if(!pre||!ANIM) return; const f1=v=>v.toFixed(1), fo=v=
       rollNum(document.querySelector('#p2-hero .score-big .v'),a.os,b.os,f1); rollNum(document.querySelector('#p2-hero .of .rk'),a.or,b.or,fo); rollNum(document.querySelector('#p2-hero .of .tot'),totalFor(p2.region,a.n),totalFor(p2.region,b.n),fi);
       document.querySelectorAll('#p2-metrics .mcol h5 .ds').forEach((e,pi)=>rollNum(e,a.ps[pi],b.ps[pi],f1)); }
     swarmFrom(document.querySelector('#p2-hero svg.swarm'),pre.sw); } }
-function setBench(k){ if(k===BK||!BENCH[k]) return; if(scrub.story||!document.getElementById('p2-story').hidden) p2StoryStop(); const pre=benchPre(); applyBenchData(k); TWINS=calcTwins();
+function setBench(k,quiet){ if(k===BK||!BENCH[k]) return; if(scrub.story||!document.getElementById('p2-story').hidden) p2StoryStop(); const pre=quiet?null:benchPre(); applyBenchData(k); TWINS=calcTwins(); if(benchPage(CUR)) IDXB=k;
   if(!inBench(p2.region)) p2.region=NKY; fillRegionSelect(s2r); s2r.value=p2.region;
   if(!inBench(p5.focus)) p5.focus=NKY; setFrame();
   syncBenchUI(); redrawAll(); syncHash(); benchPost(pre); }
@@ -4482,13 +4629,17 @@ function prChrome(){ const q=pr.view==='q';
   document.getElementById('pr-yctl').hidden=q; document.getElementById('pr-rpdf').hidden=q; document.getElementById('pr-ed').hidden=!q; document.getElementById('pr-pdfctl').hidden=!q; document.getElementById('pr-qnote').hidden=!q;
   document.getElementById('pr-sec-h').textContent=q?'Quarterly regional metrics':'Annual regional metrics';
   document.getElementById('pr-sec-p').textContent=q?'Ten indicators that publish monthly or quarterly, from the BE NKY Pulse Quarterly Update. Each row names the period it covers.':'The 30 Prosperity Index metrics, updated once a year as each source releases new data.';
-  document.getElementById('pr-note').innerHTML=q?'Select a metro to see where it falls on every row. Rank 1 is the strongest of the ten regions on the indicator itself. For unemployment, home value and rent, the lower figure ranks higher. Select an indicator for its trend and all ten regions.':`Select a metro to see where it falls on every row. Rank 1 is the strongest of the ten regions. Ranks come from each region's Prosperity Index score on that metric, measured against the ${D.bench.us.pool.length} U.S. metros whichever benchmark is chosen elsewhere; equal scores are separated by the underlying value. Select a metric for its full chart and sources.`;
+  document.getElementById('pr-note').innerHTML=q?'Select a metro to see where it falls on every row. Rank 1 is the strongest of the ten regions on the indicator itself. For unemployment, home value and rent, the lower figure ranks higher. Select an indicator for its trend and all ten regions.':`Select a metro to see where it falls on every row. Rank 1 is the strongest of the ten regions. Ranks come from each region's Prosperity Index score on that metric, measured against the ${D.bench.us.pool.length} U.S. metros; equal scores are separated by the underlying value. Select a metric for its full chart and sources.`;
   document.getElementById('pr-list').innerHTML=[NKY,...PEERS].map(c=>`<li><button type="button" data-c="${c}" class="${c===NKY?'is-nky':''}" aria-pressed="${pr.sel===c}"><span>${esc(PRN_(c))}</span></button></li>`).join('');
   document.querySelectorAll('#pr-list button').forEach(b=>b.addEventListener('click',()=>{ const c=b.dataset.c; pr.sel=(pr.sel===c||c===NKY)?null:c; renderPR(); })); }
 document.querySelectorAll('.pr-sw button').forEach(b=>b.addEventListener('click',()=>{ if(pr.view===b.dataset.prv) return; pr.view=b.dataset.prv; renderPR(); }));
 document.getElementById('pr-pdf').addEventListener('click',()=>{ const b=atob(document.getElementById('qpdf').textContent.trim()), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
   const name=`BE NKY Pulse Quarterly Update - ${QD?QD.edition:''}.pdf`, blob=new Blob([u],{type:'application/pdf'});
   if(DL) offer(name,blob); else { const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); } });
+// The Overview ends with one banner that says the quarterly indicators exist and opens them.
+function drawOvQ(){ const b=document.getElementById('ov-q-go'); if(!b) return; b.hidden=!(QD&&QD.ind); if(b.hidden) return;
+  document.getElementById('ov-q-h').textContent=`${QD.edition} edition`; }
+document.getElementById('ov-q-go').addEventListener('click',()=>{ pr.view='q'; const was=rendered.peers; show('peers'); if(was) renderPR(); window.scrollTo({top:0,behavior:'smooth'}); });
 // Quarterly view: ten timely indicators with ranks taken from the quarterly workbook.
 function renderPRQ(){ prChrome(); const N=1+PEERS.length, slot=r=>N-r, I=QD.ind;
   const fv=QFV;
@@ -4517,7 +4668,7 @@ function renderPR(){
   prChrome();
   const ys=document.getElementById('pr-year'); if(!ys.options.length){ SY.slice().reverse().forEach(y=>ys.appendChild(new Option(y,String(y)))); ys.addEventListener('change',()=>{ pr.year=ys.value; renderPR(); }); }
   const yr=pr.year==='latest'?String(SYR):pr.year; ys.value=yr; const yi=Y.indexOf(+yr);
-  const sc=c=>(US0.scores[c]||{})[yr]||{}; // always the U.S. benchmark, whatever is chosen on the index page
+  const sc=c=>(US0.scores[c]||{})[yr]||{}; // always the U.S. benchmark
   const rows=[]; const row=(kind,label,res,k)=>rows.push({kind,label,res,k});
   row('all','Overall index',prRank(c=>sc(c).os,c=>sc(c).oz));
   P.forEach((pn,pi)=>{ rows.push({kind:'dom',label:pn,pi});
@@ -4621,7 +4772,7 @@ window.__pdfPeers=async function(){ if(!pr._rows) return; const yr=pr._yr; const
   offer(`BE NKY Pulse Peer Regions ${yr}.pdf`,doc.output('blob')); };
 document.getElementById('pr-rpdf').addEventListener('click',()=>window.__pdfPeers());
 
-function redrawAll(){ Object.keys(rendered).forEach(p=>({overview:renderP0,metrics:renderP1,peers:renderPR,index:renderP2,map:renderP5,goals:renderG,insights:renderINS,local:renderL})[p]()); if(document.getElementById('dlg').open&&dlgRedraw) dlgRedraw();}
+function redrawAll(){ Object.keys(rendered).forEach(p=>({overview:renderP0,metrics:renderP1,peers:renderPR,index:renderP2,map:renderP5,goals:renderG,insights:renderINS,local:renderL,about:renderAbout})[p]()); if(document.getElementById('dlg').open&&dlgRedraw) dlgRedraw();}
 try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);}catch(e){}
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 // sun and moon: one button, showing the palette it switches to. Every chart and map repaints
@@ -4701,6 +4852,7 @@ new MutationObserver(redrawAll).observe(document.documentElement,{attributes:tru
     if(B0.dataset.hl===v) return; t=setTimeout(()=>{ B0.dataset.hl=v; },B0.dataset.hl!=null?0:150); });
   document.addEventListener('pointerleave',()=>{ clearTimeout(t); delete B0.dataset.hl; }); })();
 
+document.querySelectorAll('[data-idx-yr]').forEach(e=>{ e.textContent=SYR; }); document.querySelectorAll('[data-q-ed]').forEach(e=>{ e.textContent=QD?QD.edition:''; });
 show(applyHash());
 // the underline is placed without motion the first time, then slides
 requestAnimationFrame(()=>{ tabInd(); requestAnimationFrame(()=>document.querySelector('nav.tabs').classList.add('ind-on')); });
