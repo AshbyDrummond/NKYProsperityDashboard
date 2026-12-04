@@ -3476,6 +3476,7 @@ function lSetGeo(g){ if(lp.geo===g) return; lp.geo=g; lp.focus=null; lz.k=1; lz.
 document.querySelectorAll('#l-geo .chip').forEach(b=>b.addEventListener('click',()=>lSetGeo(b.dataset.g)));
 document.querySelectorAll('#l-scope .chip').forEach(b=>b.addEventListener('click',()=>{
   const sc=b.dataset.s; lSetGeo(sc==='nky'?'counties':sc); }));
+document.getElementById('rank-toggle').addEventListener('click',e=>{const b=e.currentTarget, body=document.getElementById('rank-body'); const open=body.hidden; body.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Hide the rankings':'Show the rankings';});
 document.getElementById('l-rank-toggle').addEventListener('click',e=>{const b=e.currentTarget, body=document.getElementById('l-rank-body'); const open=body.hidden; body.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Hide the rankings':'Show the rankings';});
 if(window.matchMedia&&matchMedia('(min-width:1001px)').matches){ const b=document.getElementById('l-rank-toggle'), body=document.getElementById('l-rank-body'); body.hidden=false; b.setAttribute('aria-expanded','true'); b.textContent='Hide the rankings'; }
 const lUnits=()=>lRes(lp.geo==='tracts'?'tracts':lp.geo==='places'?'places':lp.geo==='districts'?'districts':lWide()?lp.geo:'counties');
