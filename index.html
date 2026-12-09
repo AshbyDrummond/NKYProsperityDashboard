@@ -31,15 +31,15 @@ try{var _t=localStorage.getItem('nkytheme');document.documentElement.setAttribut
   --f-body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#13120f; --surface:#1b1915; --surface-2:#26231e; --ink:#f1eee8; --ink-2:#c4beb4; --muted:#aba59b;
-  --line:#322e27; --axis:#454036; --accent:#a9c0e6; --accent-ink:#0b1626; --accent-soft:#1b2738; --brand:#FF8205; --river:#7f9fd6; --brand-blue:#7f9fd6; --land:#222a33;
+  --bg:#01040c; --surface:#050b19; --surface-2:#0b162d; --ink:#eef1f6; --ink-2:#c3cbd8; --muted:#9eaabc;
+  --line:#121e36; --axis:#263856; --accent:#a9c0e6; --accent-ink:#0b1626; --accent-soft:#0e1f40; --brand:#FF8205; --river:#7f9fd6; --brand-blue:#7f9fd6; --land:#091327;
   --s1:#FF9533; --s2:#b9cdee; --s3:#6f9bd8; --s4:#9aa9b6; --s5:#5d7da8; --c1:#ffc38a; --c2:#ff9533; --c3:#c46a12; --median:#8a949c;
-  --good:#6aaefc; --bad:#f0796b; --div-neg:#e8604f; --div-mid:#4a463f; --div-pos:#4a8fe0; --heat-lo:#e8604f; --heat-hi:#4a8fe0; --t0:#e8604f; --t1:#f2a585; --t2:#d9d3c7; --t3:#8dbdea; --t4:#4a8fe0; --p0:#7fa8e0; --p1:#56c0b1; --p2:#8fc06a; --p3:#ad95e0; --p4:#e27fae; --p5:#a3b1bf; color-scheme:dark }}
+  --good:#6aaefc; --bad:#f0796b; --div-neg:#e8604f; --div-mid:#2c3a52; --div-pos:#4a8fe0; --heat-lo:#e8604f; --heat-hi:#4a8fe0; --t0:#e8604f; --t1:#f2a585; --t2:#d9d3c7; --t3:#8dbdea; --t4:#4a8fe0; --p0:#7fa8e0; --p1:#56c0b1; --p2:#8fc06a; --p3:#ad95e0; --p4:#e27fae; --p5:#a3b1bf; color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#13120f; --surface:#1b1915; --surface-2:#26231e; --ink:#f1eee8; --ink-2:#c4beb4; --muted:#aba59b;
-  --line:#322e27; --axis:#454036; --accent:#a9c0e6; --accent-ink:#0b1626; --accent-soft:#1b2738; --brand:#FF8205; --river:#7f9fd6; --brand-blue:#7f9fd6; --land:#222a33;
+  --bg:#01040c; --surface:#050b19; --surface-2:#0b162d; --ink:#eef1f6; --ink-2:#c3cbd8; --muted:#9eaabc;
+  --line:#121e36; --axis:#263856; --accent:#a9c0e6; --accent-ink:#0b1626; --accent-soft:#0e1f40; --brand:#FF8205; --river:#7f9fd6; --brand-blue:#7f9fd6; --land:#091327;
   --s1:#FF9533; --s2:#b9cdee; --s3:#6f9bd8; --s4:#9aa9b6; --s5:#5d7da8; --c1:#ffc38a; --c2:#ff9533; --c3:#c46a12; --median:#8a949c;
-  --good:#6aaefc; --bad:#f0796b; --div-neg:#e8604f; --div-mid:#4a463f; --div-pos:#4a8fe0; --heat-lo:#e8604f; --heat-hi:#4a8fe0; --t0:#e8604f; --t1:#f2a585; --t2:#d9d3c7; --t3:#8dbdea; --t4:#4a8fe0; --p0:#7fa8e0; --p1:#56c0b1; --p2:#8fc06a; --p3:#ad95e0; --p4:#e27fae; --p5:#a3b1bf; color-scheme:dark }
+  --good:#6aaefc; --bad:#f0796b; --div-neg:#e8604f; --div-mid:#2c3a52; --div-pos:#4a8fe0; --heat-lo:#e8604f; --heat-hi:#4a8fe0; --t0:#e8604f; --t1:#f2a585; --t2:#d9d3c7; --t3:#8dbdea; --t4:#4a8fe0; --p0:#7fa8e0; --p1:#56c0b1; --p2:#8fc06a; --p3:#ad95e0; --p4:#e27fae; --p5:#a3b1bf; color-scheme:dark }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
@@ -1480,8 +1480,8 @@ body[data-hl="0"] [data-dom="0"],body[data-hl="1"] [data-dom="1"],body[data-hl="
 /* ---- V256: one dropdown style everywhere. Same height as the buttons beside it, a single chevron,
    a hover and focus state, and 16px text on phones so iOS does not zoom when a dropdown is tapped */
 :root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%23555a60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-[data-theme="dark"]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%23aba59b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%23aba59b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+[data-theme="dark"]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%239eaabc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75l4.5 4.5 4.5-4.5' fill='none' stroke='%239eaabc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
 select:not(#_){-webkit-appearance:none;appearance:none;box-sizing:border-box;font:600 14px/20px var(--f-body);color:var(--ink);
   background:var(--surface) var(--chev) no-repeat right 13px center/12px 8px;border:1px solid var(--axis);border-radius:8px;
   min-height:40px;padding:9px 38px 9px 12px;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
